@@ -1,6 +1,11 @@
 import numpy as np
 
 
+def _require_gradients(layer):
+    if layer.weight_gradients is None or layer.bias_gradients is None:
+        raise RuntimeError("Backward pass must be called before updating parameters.")
+
+
 class SGD:
     """Stochastic Gradient Descent optimizer."""
 
@@ -22,13 +27,7 @@ class SGD:
 
     def step(self, layer):
         """Update a layer's parameters using its gradients."""
-        if (
-            layer.weight_gradients is None
-            or layer.bias_gradients is None
-        ):
-            raise RuntimeError(
-                "Backward pass must be called before updating parameters."
-            )
+        _require_gradients(layer)
 
         layer.weights -= (
             self.learning_rate * layer.weight_gradients
@@ -62,13 +61,7 @@ class Momentum(SGD):
 
     def step(self, layer):
         """Update parameters using persistent velocities."""
-        if (
-            layer.weight_gradients is None
-            or layer.bias_gradients is None
-        ):
-            raise RuntimeError(
-                "Backward pass must be called before updating parameters."
-            )
+        _require_gradients(layer)
 
         if layer not in self.velocities:
             self.velocities[layer] = (
@@ -141,13 +134,7 @@ class Adam(SGD):
 
     def step(self, layer):
         """Update parameters using bias-corrected moment estimates."""
-        if (
-            layer.weight_gradients is None
-            or layer.bias_gradients is None
-        ):
-            raise RuntimeError(
-                "Backward pass must be called before updating parameters."
-            )
+        _require_gradients(layer)
 
         if layer not in self.states:
             self.states[layer] = {
