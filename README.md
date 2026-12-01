@@ -1,5 +1,7 @@
 # Neural Network Lab
 
+[![CI](https://github.com/saveriobutright/numpy-neural-network-lab/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/saveriobutright/numpy-neural-network-lab/actions/workflows/ci.yml)
+
 A neural network library implemented from scratch with Python and NumPy.
 
 The project focuses on the mathematical and software foundations behind neural
@@ -73,7 +75,7 @@ Python 3.10 or later is required.
 Create and activate a virtual environment on Windows:
 
 ```powershell
-py -3.10 -m venv .venv
+py -3 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
@@ -98,115 +100,39 @@ python -m pytest
 
 ## Example
 
+Train a single dense layer to learn `y = 2x + 1` from five data points.
+
 ```python
 import numpy as np
 
 from neural_network_lab import (
     Dense,
-    binary_cross_entropy,
-    binary_cross_entropy_derivative,
-    categorical_cross_entropy,
-    categorical_cross_entropy_derivative,
+    SGD,
     mean_squared_error,
     mean_squared_error_derivative,
-    relu,
-    relu_derivative,
-    sigmoid,
-    sigmoid_derivative,
-    softmax,
-    softmax_categorical_cross_entropy_derivative,
-    iterate_minibatches,
-    Adam,
-    Momentum,
-    SGD,
     train_epoch,
 )
 
-values = np.array([-2.0, 0.0, 2.0])
+inputs = np.array([[-2.0], [-1.0], [0.0], [1.0], [2.0]])
+targets = 2 * inputs + 1
 
-print(sigmoid(values))
-print(sigmoid_derivative(values))
-print(relu(values))
-print(relu_derivative(values))
-print(softmax(values))
+layer = Dense(1, 1, seed=42)
+optimizer = SGD(learning_rate=0.1)
 
-targets = np.array([1.0, 0.0, 1.0])
-predictions = np.array([0.7, 0.2, 0.9])
-
-print(mean_squared_error(targets, predictions))
-print(mean_squared_error_derivative(targets, predictions))
-print(binary_cross_entropy(targets, predictions))
-print(binary_cross_entropy_derivative(targets, predictions))
-
-class_targets = np.array([
-    [0.0, 1.0, 0.0],
-    [1.0, 0.0, 0.0],
-])
-class_predictions = np.array([
-    [0.1, 0.7, 0.2],
-    [0.8, 0.1, 0.1],
-])
-
-print(categorical_cross_entropy(class_targets, class_predictions))
-print(categorical_cross_entropy_derivative(class_targets, class_predictions))
-print(
-    softmax_categorical_cross_entropy_derivative(
-        class_targets,
-        class_predictions,
+for _ in range(100):
+    train_epoch(
+        layer,
+        inputs,
+        targets,
+        mean_squared_error,
+        mean_squared_error_derivative,
+        optimizer,
+        batch_size=len(inputs),
+        shuffle=False,
     )
-)
 
-dense = Dense(3, 2, seed=42)
-dense_inputs = np.array([
-    [1.0, 2.0, 3.0],
-    [0.5, -1.0, 2.0],
-])
-
-dense_targets = np.array([
-    [1.0, 0.0],
-    [0.0, 1.0],
-])
-
-dense_outputs = dense.forward(dense_inputs)
-dense_output_gradients = np.ones_like(dense_outputs)
-dense_input_gradients = dense.backward(dense_output_gradients)
-
-print(dense_outputs)
-print(dense_input_gradients)
-print(dense.weight_gradients)
-print(dense.bias_gradients)
-
-optimizer = SGD(learning_rate=0.01)
-# Alternatively:
-# optimizer = Momentum(learning_rate=0.01, momentum=0.9)
-# optimizer = Adam(learning_rate=0.001)
-optimizer.step(dense)
-
-print(dense.weights)
-print(dense.biases)
-
-epoch_loss = train_epoch(
-    dense,
-    dense_inputs,
-    dense_targets,
-    mean_squared_error,
-    mean_squared_error_derivative,
-    optimizer,
-    batch_size=1,
-    shuffle=False,
-)
-
-print(epoch_loss)
-
-for batch_inputs, batch_targets in iterate_minibatches(
-    dense_inputs,
-    class_targets,
-    batch_size=1,
-    shuffle=True,
-    seed=42,
-):
-    print(batch_inputs)
-    print(batch_targets)
+print(layer.forward(inputs).round(2).ravel())
+# [-3. -1.  1.  3.  5.]
 ```
 
 ## Roadmap
