@@ -1,6 +1,7 @@
 # Neural Network Lab
 
 [![CI](https://github.com/saveriobutright/numpy-neural-network-lab/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/saveriobutright/numpy-neural-network-lab/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 A neural network library implemented from scratch with Python and NumPy.
 
@@ -162,3 +163,7 @@ print(layer.forward(inputs).round(2).ravel())
 
 Neural Network Lab is under active development. Features are documented as
 they become implemented and covered by tests.
+
+## License
+
+This project is released under the [MIT License](LICENSE).
