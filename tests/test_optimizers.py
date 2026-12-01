@@ -251,29 +251,6 @@ def test_adam_updates_using_changing_gradients():
     )
 
 
-def test_adam_keeps_independent_state_for_each_layer():
-    first_layer = Dense(1, 1, seed=42)
-    second_layer = Dense(1, 1, seed=42)
-
-    for layer in (first_layer, second_layer):
-        layer.weights.fill(1.0)
-        layer.biases.fill(0.0)
-
-    epsilon = 1e-8
-    optimizer = Adam(learning_rate=0.1, epsilon=epsilon)
-
-    first_layer.forward([1.0])
-    first_layer.backward([0.5])
-    optimizer.step(first_layer)
-
-    second_layer.forward([1.0])
-    second_layer.backward([-0.5])
-    optimizer.step(second_layer)
-
-    first_layer.forward([1.0])
-    first_layer.backward([0.5])
-
-
 def test_adam_keeps_separate_states_for_each_layer():
     first_layer = Dense(1, 1, seed=42)
     second_layer = Dense(1, 1, seed=42)
