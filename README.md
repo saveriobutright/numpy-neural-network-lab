@@ -11,6 +11,55 @@ documented as they are introduced. High-level machine learning frameworks are
 reserved for later validation and benchmarking rather than for the core
 implementation.
 
+## Quick example
+
+Train a single dense layer to learn `y = 2x + 1` from five data points. With Python 3.10+ and an activated virtual environment, install the library from this repository:
+
+```bash
+git clone https://github.com/saveriobutright/numpy-neural-network-lab.git
+cd numpy-neural-network-lab
+python -m pip install .
+```
+
+```python
+import numpy as np
+
+from neural_network_lab import (
+    Dense,
+    SGD,
+    mean_squared_error,
+    mean_squared_error_derivative,
+    train_epoch,
+)
+
+inputs = np.array([[-2.0], [-1.0], [0.0], [1.0], [2.0]])
+targets = 2 * inputs + 1
+
+layer = Dense(1, 1, seed=42)
+optimizer = SGD(learning_rate=0.1)
+
+losses = []
+for _ in range(100):
+    loss = train_epoch(
+        layer,
+        inputs,
+        targets,
+        mean_squared_error,
+        mean_squared_error_derivative,
+        optimizer,
+        batch_size=len(inputs),
+        shuffle=False,
+    )
+    losses.append(loss)
+
+print(layer.forward(inputs).round(2).ravel())
+# [-3. -1.  1.  3.  5.]
+```
+
+![Mean squared error decreases from 3.21 to 6.48 × 10⁻²⁰ across 100 training epochs](docs/images/training-loss.svg)
+
+The plot uses the loss returned by each call to `train_epoch`. After 100 updates, the layer predicts `[-3, -1, 1, 3, 5]` to two decimal places. These results use the same five points as training data.
+
 ## Goals
 
 - Understand forward propagation and backpropagation by implementing them.
@@ -46,6 +95,8 @@ implementation.
 - Numerical gradient checks for Dense weights and biases using MSE,
   covering individual inputs and batches.
 
+See the [numerical gradient checks](tests/test_gradient_checking.py) for how the Dense layer's analytical gradients are verified against finite differences.
+
 ## Project Structure
 
 ```text
@@ -65,6 +116,7 @@ NeuralNetworkLab/
 |   |-- test_losses.py
 |   |-- test_optimizers.py
 |   `-- test_training.py
+|-- docs/images/training-loss.svg
 |-- pyproject.toml
 `-- README.md
 ```
@@ -97,43 +149,6 @@ Run the test suite:
 
 ```bash
 python -m pytest
-```
-
-## Example
-
-Train a single dense layer to learn `y = 2x + 1` from five data points.
-
-```python
-import numpy as np
-
-from neural_network_lab import (
-    Dense,
-    SGD,
-    mean_squared_error,
-    mean_squared_error_derivative,
-    train_epoch,
-)
-
-inputs = np.array([[-2.0], [-1.0], [0.0], [1.0], [2.0]])
-targets = 2 * inputs + 1
-
-layer = Dense(1, 1, seed=42)
-optimizer = SGD(learning_rate=0.1)
-
-for _ in range(100):
-    train_epoch(
-        layer,
-        inputs,
-        targets,
-        mean_squared_error,
-        mean_squared_error_derivative,
-        optimizer,
-        batch_size=len(inputs),
-        shuffle=False,
-    )
-
-print(layer.forward(inputs).round(2).ravel())
-# [-3. -1.  1.  3.  5.]
 ```
 
 ## Roadmap
