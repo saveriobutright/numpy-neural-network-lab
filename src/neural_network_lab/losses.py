@@ -1,6 +1,26 @@
 import numpy as np
 
 
+def _as_matching_arrays(y_true, y_pred):
+    y_true = np.asarray(y_true, dtype=float)
+    y_pred = np.asarray(y_pred, dtype=float)
+    if y_true.shape != y_pred.shape:
+        raise ValueError("Shapes of y_true and y_pred must be the same.")
+    return y_true, y_pred
+
+
+def _require_probabilities(y_pred):
+    invalid_probabilities = (
+        ~np.isfinite(y_pred)
+        | (y_pred < 0)
+        | (y_pred > 1)
+    )
+    if np.any(invalid_probabilities):
+        raise ValueError(
+            "Predicted probabilities must be finite and in the range [0, 1]."
+        )
+
+
 def mean_squared_error(y_true, y_pred):
     """
     Compute the Mean Squared Error (MSE) loss.
@@ -12,10 +32,7 @@ def mean_squared_error(y_true, y_pred):
     Returns:
     float: The MSE loss value.
     """
-    y_true = np.asarray(y_true, dtype=float)
-    y_pred = np.asarray(y_pred, dtype=float)
-    if y_true.shape != y_pred.shape:
-        raise ValueError("Shapes of y_true and y_pred must be the same.")
+    y_true, y_pred = _as_matching_arrays(y_true, y_pred)
     mse = np.mean((y_pred - y_true) ** 2)
     return float(mse)
 
@@ -31,10 +48,7 @@ def mean_squared_error_derivative(y_true, y_pred):
     Returns:
     numpy.ndarray: The derivative of the MSE loss.
     """
-    y_true = np.asarray(y_true, dtype=float)
-    y_pred = np.asarray(y_pred, dtype=float)
-    if y_true.shape != y_pred.shape:
-        raise ValueError("Shapes of y_true and y_pred must be the same.")
+    y_true, y_pred = _as_matching_arrays(y_true, y_pred)
     mse_derivative = 2 * (y_pred - y_true) / y_true.size
     return mse_derivative
 
@@ -50,19 +64,8 @@ def binary_cross_entropy(y_true, y_pred):
     Returns:
     float: The BCE loss value.
     """
-    y_true = np.asarray(y_true, dtype=float)
-    y_pred = np.asarray(y_pred, dtype=float)
-    if y_true.shape != y_pred.shape:
-        raise ValueError("Shapes of y_true and y_pred must be the same.")
-    invalid_probabilities = (
-        ~np.isfinite(y_pred)
-        | (y_pred < 0)
-        | (y_pred > 1)
-    )
-    if np.any(invalid_probabilities):
-        raise ValueError(
-            "Predicted probabilities must be finite and in the range [0, 1]."
-        )
+    y_true, y_pred = _as_matching_arrays(y_true, y_pred)
+    _require_probabilities(y_pred)
     if np.any((y_true != 0) & (y_true != 1)):
         raise ValueError("True labels must be binary (0 or 1).")
     epsilon = 1e-12
@@ -85,19 +88,8 @@ def binary_cross_entropy_derivative(y_true, y_pred):
     Returns:
     numpy.ndarray: The derivative of the BCE loss.
     """
-    y_true = np.asarray(y_true, dtype=float)
-    y_pred = np.asarray(y_pred, dtype=float)
-    if y_true.shape != y_pred.shape:
-        raise ValueError("Shapes of y_true and y_pred must be the same.")
-    invalid_probabilities = (
-        ~np.isfinite(y_pred)
-        | (y_pred < 0)
-        | (y_pred > 1)
-    )
-    if np.any(invalid_probabilities):
-        raise ValueError(
-            "Predicted probabilities must be finite and in the range [0, 1]."
-        )
+    y_true, y_pred = _as_matching_arrays(y_true, y_pred)
+    _require_probabilities(y_pred)
     if np.any((y_true != 0) & (y_true != 1)):
         raise ValueError("True labels must be binary (0 or 1).")
     epsilon = 1e-12
@@ -123,11 +115,7 @@ def _validate_categorical_inputs(y_true, y_pred):
     Returns:
     tuple: The validated y_true and y_pred arrays.
     """
-    y_true = np.asarray(y_true, dtype=float)
-    y_pred = np.asarray(y_pred, dtype=float)
-
-    if y_true.shape != y_pred.shape:
-        raise ValueError("Shapes of y_true and y_pred must be the same.")
+    y_true, y_pred = _as_matching_arrays(y_true, y_pred)
 
     if y_true.ndim not in (1, 2):
         raise ValueError("y_true and y_pred must be 1D or 2D arrays.")
@@ -135,16 +123,7 @@ def _validate_categorical_inputs(y_true, y_pred):
     if y_true.size == 0:
         raise ValueError("y_true and y_pred must not be empty.")
 
-    invalid_probabilities = (
-        ~np.isfinite(y_pred)
-        | (y_pred < 0)
-        | (y_pred > 1)
-    )
-
-    if np.any(invalid_probabilities):
-        raise ValueError(
-            "Predicted probabilities must be finite and in the range [0, 1]."
-        )
+    _require_probabilities(y_pred)
 
     prediction_sums = np.sum(y_pred, axis=-1)
 
