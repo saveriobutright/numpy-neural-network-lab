@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="356" viewBox="0 0 800 356" role="img" aria-labelledby="title description">
+  <title id="title">Training loss for a single dense layer</title>
+  <desc id="description">On a logarithmic scale, mean squared error falls from 3.21 at epoch 1 to 6.48 times 10 to the minus 20 at epoch 100.</desc>
+  <rect x="1" y="1" width="798" height="354" rx="22" fill="#101b2c" stroke="#334359"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="28" y="37" fill="#f3f6fb" font-size="23" font-weight="650">Training loss</text>
+    <text x="28" y="61" fill="#b9c9de" font-size="15">Mean squared error · logarithmic scale</text>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="15" fill="#c6d4e5">
+    <path d="M116 89.0H753" stroke="#29384e"/>
+    <text x="100" y="89.0" text-anchor="end" dominant-baseline="middle">10<tspan dy="-5" font-size="12">1</tspan></text>
+    <path d="M116 136.4H753" stroke="#29384e"/>
+    <text x="100" y="136.4" text-anchor="end" dominant-baseline="middle">10<tspan dy="-5" font-size="12">−4</tspan></text>
+    <path d="M116 183.8H753" stroke="#29384e"/>
+    <text x="100" y="183.8" text-anchor="end" dominant-baseline="middle">10<tspan dy="-5" font-size="12">−9</tspan></text>
+    <path d="M116 231.1H753" stroke="#29384e"/>
+    <text x="100" y="231.1" text-anchor="end" dominant-baseline="middle">10<tspan dy="-5" font-size="12">−14</tspan></text>
+    <path d="M116 278.5H753" stroke="#29384e"/>
+    <text x="100" y="278.5" text-anchor="end" dominant-baseline="middle">10<tspan dy="-5" font-size="12">−19</tspan></text>
+    <path d="M116 89V288H753" fill="none" stroke="#60728c"/>
+    <text x="116.0" y="314" text-anchor="middle">1</text>
+    <text x="238.3" y="314" text-anchor="middle">20</text>
+    <text x="366.9" y="314" text-anchor="middle">40</text>
+    <text x="495.6" y="314" text-anchor="middle">60</text>
+    <text x="624.3" y="314" text-anchor="middle">80</text>
+    <text x="753.0" y="314" text-anchor="middle">100</text>
+    <text x="434" y="338" text-anchor="middle">Epoch</text>
+  </g>
+  <polyline points="116.00,93.68 122.43,96.99 128.87,99.97 135.30,102.62 141.74,105.00 148.17,107.18 154.61,109.22 161.04,111.17 167.47,113.08 173.91,114.96 180.34,116.81 186.78,118.66 193.21,120.51 199.65,122.35 206.08,124.19 212.52,126.02 218.95,127.86 225.38,129.70 231.82,131.54 238.25,133.37 244.69,135.21 251.12,137.05 257.56,138.88 263.99,140.72 270.42,142.56 276.86,144.39 283.29,146.23 289.73,148.07 296.16,149.90 302.60,151.74 309.03,153.58 315.46,155.41 321.90,157.25 328.33,159.09 334.77,160.92 341.20,162.76 347.64,164.60 354.07,166.43 360.51,168.27 366.94,170.11 373.37,171.94 379.81,173.78 386.24,175.62 392.68,177.45 399.11,179.29 405.55,181.13 411.98,182.96 418.41,184.80 424.85,186.64 431.28,188.47 437.72,190.31 444.15,192.15 450.59,193.98 457.02,195.82 463.45,197.66 469.89,199.49 476.32,201.33 482.76,203.17 489.19,205.00 495.63,206.84 502.06,208.68 508.49,210.51 514.93,212.35 521.36,214.19 527.80,216.02 534.23,217.86 540.67,219.70 547.10,221.53 553.54,223.37 559.97,225.21 566.40,227.04 572.84,228.88 579.27,230.72 585.71,232.55 592.14,234.39 598.58,236.23 605.01,238.06 611.44,239.90 617.88,241.74 624.31,243.57 630.75,245.41 637.18,247.25 643.62,249.08 650.05,250.92 656.48,252.76 662.92,254.59 669.35,256.43 675.79,258.27 682.22,260.10 688.66,261.94 695.09,263.78 701.53,265.61 707.96,267.45 714.39,269.29 720.83,271.12 727.26,272.96 733.70,274.80 740.13,276.63 746.57,278.47 753.00,280.31" fill="none" stroke="#4fe2c9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#4fe2c9">
+    <circle cx="116.00" cy="93.68" r="4.5"/>
+    <circle cx="753.00" cy="280.31" r="4.5"/>
+  </g>
+</svg>
